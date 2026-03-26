@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF Tool Needs Survey</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --purple: #6B5CE7;
+    --purple-light: #EEF0FF;
+    --purple-mid: #C4BCFF;
+    --text: #1A1A2E;
+    --text-mid: #555670;
+    --text-soft: #9193AA;
+    --bg: #F7F7FC;
+    --card: #FFFFFF;
+    --border: #E4E4F0;
+    --border-focus: #6B5CE7;
+    --success: #22C55E;
+    --radius: 10px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* Header */
+  .header {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .header-inner {
+    max-width: 680px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .header-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .header-sub {
+    font-size: 12px;
+    color: var(--text-soft);
+    margin-top: 2px;
+  }
+  .progress-wrap {
+    flex: 1;
+    max-width: 180px;
+  }
+  .progress-track {
+    background: var(--border);
+    border-radius: 99px;
+    height: 5px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    background: var(--purple);
+    height: 5px;
+    border-radius: 99px;
+    transition: width 0.35s ease;
+    width: 0%;
+  }
+  .progress-pct {
+    font-size: 11px;
+    color: var(--text-soft);
+    text-align: right;
+    margin-top: 4px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* Layout */
+  .main {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+  }
+
+  .intro {
+    background: var(--purple-light);
+    border: 1px solid var(--purple-mid);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 24px;
+  }
+  .intro p {
+    font-size: 13px;
+    color: var(--purple);
+    line-height: 1.6;
+  }
+  .intro strong { font-weight: 500; }
+
+  /* Card */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .card-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* Question */
+  .q { margin-bottom: 22px; }
+  .q:last-child { margin-bottom: 0; }
+  .q-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 10px;
+    display: block;
+    line-height: 1.4;
+  }
+  .q-hint {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-soft);
+  }
+
+  /* Radio / Checkbox options */
+  .options { display: flex; flex-direction: column; gap: 6px; }
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--text);
+    transition: background .12s, border-color .12s;
+    user-select: none;
+  }
+  .opt:hover { background: var(--purple-light); border-color: var(--purple-mid); }
+  .opt input { accent-color: var(--purple); flex-shrink: 0; width: 15px; height: 15px; cursor: pointer; }
+  .opt.selected { background: var(--purple-light); border-color: var(--purple); color: #3B30C5; }
+
+  /* Text inputs */
+  input[type="text"], select, textarea {
+    width: 100%;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    outline: none;
+    transition: border-color .15s;
+  }
+  input[type="text"]:focus, select:focus, textarea:focus {
+    border-color: var(--border-focus);
+    background: #fff;
+  }
+  textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
+  select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239193AA' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px; }
+
+  /* Scale Q8 */
+  .scale-row { display: flex; gap: 8px; margin-top: 4px; }
+  .scale-row input[type="radio"] { display: none; }
+  .scale-row label {
+    flex: 1;
+    height: 46px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-mid);
+    cursor: pointer;
+    transition: all .12s;
+  }
+  .scale-row label:hover { background: var(--purple-light); border-color: var(--purple-mid); }
+  .scale-row input[type="radio"]:checked + label {
+    background: var(--purple);
+    border-color: var(--purple);
+    color: #fff;
+  }
+  .scale-caps {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-soft);
+    margin-top: 6px;
+  }
+
+  /* Submit */
+  .submit-btn {
+    width: 100%;
+    background: var(--purple);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    padding: 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background .15s, transform .1s;
+    margin-top: 8px;
+  }
+  .submit-btn:hover { background: #5748D4; }
+  .submit-btn:active { transform: scale(0.99); }
+
+  /* Thank you screen */
+  #thanksView {
+    display: none;
+    text-align: center;
+    padding: 80px 24px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .check-circle {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: #DCFCE7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+  }
+  .check-circle svg { width: 28px; height: 28px; }
+  #thanksView h2 { font-size: 22px; font-weight: 500; margin-bottom: 10px; }
+  #thanksView p { font-size: 14px; color: var(--text-mid); line-height: 1.6; }
+  .note-box {
+    background: #FFF9EC;
+    border: 1px solid #FFE8A3;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-top: 20px;
+    font-size: 13px;
+    color: #92690A;
+    line-height: 1.5;
+    text-align: left;
+  }
+
+  @media (max-width: 500px) {
+    .main { padding: 20px 16px 60px; }
+    .header-inner { flex-direction: column; align-items: flex-start; }
+    .progress-wrap { max-width: 100%; width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div>
+      <div class="header-title">PDF Tool Needs Survey</div>
+      <div class="header-sub">10 questions · ~5 minutes</div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+      <div class="progress-pct" id="progPct">0%</div>
+    </div>
+  </div>
+</div>
+
+<div class="main" id="formView">
+  <div class="intro">
+    <p>We are evaluating our PDF tools across the company. <strong>Your feedback matters</strong> — this survey helps us choose a solution that truly fits everyone's real needs. All responses are confidential.</p>
+  </div>
+
+  <!-- Identity -->
+  <div class="card">
+    <div class="card-label">Your information</div>
+    <div class="q">
+      <label class="q-label">First name</label>
+      <input type="text" id="fname" placeholder="e.g. Marie" oninput="upd()">
+    </div>
+  </div>
+
+  <!-- Current usage -->
+  <div class="card">
+    <div class="card-label">Current PDF usage</div>
+    <div class="q">
+      <label class="q-label">1. How often do you work with PDF files?</label>
+      <div class="options" id="q1">
+        <label class="opt"><input type="radio" name="q1" value="Never"> Never</label>
+        <label class="opt"><input type="radio" name="q1" value="Occasionally (a few times a month)"> Occasionally (a few times a month)</label>
+        <label class="opt"><input type="radio" name="q1" value="Regularly (several times a week)"> Regularly (several times a week)</label>
+        <label class="opt"><input type="radio" name="q1" value="Daily"> Daily</label>
+      </div>
+    </div>
+    <div class="q">
+      <label class="q-label">2. Which actions do you perform on PDFs? <span class="q-hint">(multiple choices)</span></label>
+      <div class="options" id="q2">
+        <label class="opt"><input type="checkbox" value="Reading / viewing"> Reading / viewing</label>
+        <label class="opt"><input type="checkbox" value="Annotating / commenting"> Annotating / commenting</label>
+        <label class="opt"><input type="checkbox" value="Filling in forms"> Filling in forms</label>
+        <label class="opt"><input type="checkbox" value="Electronic signature"> Electronic signature</label>
+        <label class="opt"><input type="checkbox" value="Merging / splitting PDFs"> Merging / splitting PDFs</label>
+        <label class="opt"><input type="checkbox" value="Converting (PDF ↔ Word/Excel)"> Converting (PDF ↔ Word/Excel)</label>
+        <label class="opt"><input type="checkbox" value="Extracting data / tables"> Extracting data / tables</label>
+        <label class="opt"><input type="checkbox" value="Password protection / encryption"> Password protection / encryption</label>
+        <label class="opt"><input type="checkbox" value="OCR on scanned documents"> OCR on scanned documents</label>
+        <label class="opt"><input type="checkbox" value="Creating PDFs from other formats"> Creating PDFs from other formats</label>
+      </div>
+    </div>
+    <div class="q">
+      <label class="q-label">3. Which tool(s) do you currently use for PDFs?</label>
+      <div class="options" id="q3">
+        <label class="opt"><input type="checkbox" value="Free PDF reader (Adobe Reader, Foxit…)"> Free PDF reader (Adobe Reader, Foxit…)</label>
+        <label class="opt"><input type="checkbox" value="Adobe Acrobat Pro (paid)"> Adobe Acrobat Pro (paid)</label>
+        <label class="opt"><input type="checkbox" value="Online tools (Smallpdf, ILovePDF…)"> Online tools (Smallpdf, ILovePDF…)</label>
+        <label class="opt"><input type="checkbox" value="Office suite (Word, LibreOffice…)"> Office suite (Word, LibreOffice…)</label>
+        <label class="opt"><input type="checkbox" value="Internal / business software"> Internal / business software</label>
+        <label class="opt"><input type="checkbox" value="No specific tool"> No specific tool</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pain points -->
+  <div class="card">
+    <div class="card-label">Pain points &amp; frustrations</div>
+    <div class="q">
+      <label class="q-label">4. Do you encounter difficulties with your current PDF tools?</label>
+      <div class="options" id="q4">
+        <label class="opt"><input type="radio" name="q4" value="No, everything works fine"> No, everything works fine</label>
+        <label class="opt"><input type="radio" name="q4" value="Rarely"> Rarely</label>
+        <label class="opt"><input type="radio" name="q4" value="Sometimes"> Sometimes</label>
+        <label class="opt"><input type="radio" name="q4" value="Often"> Often</label>
+      </div>
+    </div>
+    <div class="q">
+      <label class="q-label">5. What are your main pain points? <span class="q-hint">(multiple choices)</span></label>
+      <div class="options" id="q5">
+        <label class="opt"><input type="checkbox" value="Missing features"> Missing features</label>
+        <label class="opt"><input type="checkbox" value="Licence cost too high"> Licence cost too high</label>
+        <label class="opt"><input type="checkbox" value="Too complex / not user-friendly"> Too complex / not user-friendly</label>
+        <label class="opt"><input type="checkbox" value="Quality issues (layout, fonts…)"> Quality issues (layout, fonts…)</label>
+        <label class="opt"><input type="checkbox" value="Difficult sharing and collaboration"> Difficult sharing and collaboration</label>
+        <label class="opt"><input type="checkbox" value="Security / data confidentiality concerns"> Security / data confidentiality concerns</label>
+        <label class="opt"><input type="checkbox" value="Speed / performance"> Speed / performance</label>
+        <label class="opt"><input type="checkbox" value="Incompatibility with other tools"> Incompatibility with other tools</label>
+      </div>
+    </div>
+    <div class="q">
+      <label class="q-label">6. Estimated time lost each week due to PDF-related issues</label>
+      <div class="options" id="q6">
+        <label class="opt"><input type="radio" name="q6" value="None"> None</label>
+        <label class="opt"><input type="radio" name="q6" value="Less than 30 min"> Less than 30 min</label>
+        <label class="opt"><input type="radio" name="q6" value="30 min – 1 h"> 30 min – 1 h</label>
+        <label class="opt"><input type="radio" name="q6" value="1 – 2 h"> 1 – 2 h</label>
+        <label class="opt"><input type="radio" name="q6" value="More than 2 h"> More than 2 h</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Needs -->
+  <div class="card">
+    <div class="card-label">Needs &amp; expectations</div>
+    <div class="q">
+      <label class="q-label">7. Which features would be most useful to you? <span class="q-hint">(multiple choices)</span></label>
+      <div class="options" id="q7">
+        <label class="opt"><input type="checkbox" value="Advanced electronic signature"> Advanced electronic signature</label>
+        <label class="opt"><input type="checkbox" value="Real-time collaboration"> Real-time collaboration</label>
+        <label class="opt"><input type="checkbox" value="High-quality automatic conversion"> High-quality automatic conversion</label>
+        <label class="opt"><input type="checkbox" value="OCR and search in scanned documents"> OCR and search in scanned documents</label>
+        <label class="opt"><input type="checkbox" value="Interactive forms"> Interactive forms</label>
+        <label class="opt"><input type="checkbox" value="Encryption and rights management"> Encryption and rights management</label>
+        <label class="opt"><input type="checkbox" value="Integration with Office suite / ERP"> Integration with Office suite / ERP</label>
+        <label class="opt"><input type="checkbox" value="Mobile access (smartphone / tablet)"> Mobile access (smartphone / tablet)</label>
+        <label class="opt"><input type="checkbox" value="Built-in cloud storage"> Built-in cloud storage</label>
+      </div>
+    </div>
+    <div class="q">
+      <label class="q-label">8. Priority: ease of use vs. richness of features?</label>
+      <div class="scale-row">
+        <input type="radio" name="q8" id="s1" value="1"><label for="s1">1</label>
+        <input type="radio" name="q8" id="s2" value="2"><label for="s2">2</label>
+        <input type="radio" name="q8" id="s3" value="3"><label for="s3">3</label>
+        <input type="radio" name="q8" id="s4" value="4"><label for="s4">4</label>
+        <input type="radio" name="q8" id="s5" value="5"><label for="s5">5</label>
+      </div>
+      <div class="scale-caps"><span>Simplicity above all</span><span>Advanced features</span></div>
+    </div>
+    <div class="q">
+      <label class="q-label">9. Would you be willing to use a company-wide shared tool?</label>
+      <div class="options" id="q9">
+        <label class="opt"><input type="radio" name="q9" value="Yes, absolutely"> Yes, absolutely</label>
+        <label class="opt"><input type="radio" name="q9" value="Yes, if it suits my needs"> Yes, if it suits my needs</label>
+        <label class="opt"><input type="radio" name="q9" value="Indifferent"> Indifferent</label>
+        <label class="opt"><input type="radio" name="q9" value="I prefer managing my own tools"> I prefer managing my own tools</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Comments -->
+  <div class="card">
+    <div class="card-label">Open comments</div>
+    <div class="q">
+      <label class="q-label">10. Any specific needs or remarks you'd like to share?</label>
+      <textarea id="q10" placeholder="Describe your specific needs, use cases, or suggestions…" oninput="upd()"></textarea>
+    </div>
+  </div>
+
+  <button class="submit-btn" onclick="doSubmit()">Submit my answers →</button>
+</div>
+
+<!-- Thank you -->
+<div id="thanksView">
+  <div class="check-circle">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"/>
+    </svg>
+  </div>
+  <h2>Thank you!</h2>
+  <p>Your email client should have opened with your answers pre-filled.<br>Please click <strong>Send</strong> to submit your response.</p>
+  <div class="note-box">
+    If your email client did not open automatically, please copy your answers and send them manually to <strong>ar.gricourt@gmail.com</strong> with the subject <em>[PDF Survey] Your name</em>.
+  </div>
+</div>
+
+<script>
+  function upd() {
+    let f = 0;
+    if (document.getElementById('fname').value.trim()) f++;
+    ['q1','q4','q6','q8','q9'].forEach(n => { if (document.querySelector('input[name="'+n+'"]:checked')) f++; });
+    ['q2','q3','q5','q7'].forEach(id => { if (document.querySelectorAll('#'+id+' input:checked').length) f++; });
+    if (document.getElementById('q10').value.trim()) f++;
+    const p = Math.round(f / 11 * 100);
+    document.getElementById('progFill').style.width = p + '%';
+    document.getElementById('progPct').textContent = p + '%';
+
+    document.querySelectorAll('.options').forEach(g => {
+      g.querySelectorAll('label.opt').forEach(l => {
+        l.classList.toggle('selected', l.querySelector('input').checked);
+      });
+    });
+  }
+
+  document.querySelectorAll('input[type=radio], input[type=checkbox]').forEach(i => i.addEventListener('change', upd));
+
+  function gc(id) {
+    return Array.from(document.querySelectorAll('#'+id+' input:checked')).map(i => i.value).join(' | ') || '—';
+  }
+  function gr(n) {
+    const c = document.querySelector('input[name="'+n+'"]:checked');
+    return c ? c.value : '—';
+  }
+
+  function doSubmit() {
+    const fname = document.getElementById('fname').value.trim() || 'Unknown';
+
+    const body =
+`PDF_SURVEY_RESPONSE
+========================
+RESPONDENT: ${fname}
+Q1_FREQUENCY: ${gr('q1')}
+Q2_ACTIONS: ${gc('q2')}
+Q3_CURRENT_TOOLS: ${gc('q3')}
+Q4_DIFFICULTIES_FREQ: ${gr('q4')}
+Q5_DIFFICULTIES_TYPES: ${gc('q5')}
+Q6_TIME_LOST: ${gr('q6')}
+Q7_DESIRED_FEATURES: ${gc('q7')}
+Q8_SIMPLICITY_VS_FEATURES: ${gr('q8')}/5
+Q9_SHARED_TOOL: ${gr('q9')}
+Q10_COMMENTS: ${document.getElementById('q10').value.trim() || '—'}
+========================`;
+
+    const subject = '[PDF Survey] Response from ' + fname;
+    window.location.href = 'mailto:ar.gricourt@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+
+    document.getElementById('formView').style.display = 'none';
+    document.getElementById('thanksView').style.display = 'block';
+  }
+</script>
+</body>
+</html>
